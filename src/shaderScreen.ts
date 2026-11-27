@@ -20,7 +20,7 @@ class ShaderScreen implements IScreen{
         this.zoom = this.zoomGoal;
         this.centerX = -.75;
         this.centerY = 0;
-        this.maxIterations = 100;
+        this.maxIterations = 350;
     }
 
     setup(){
@@ -43,6 +43,8 @@ class ShaderScreen implements IScreen{
             this.mouseStartX = p5js.mouseX;
             this.mouseStartY = p5js.mouseY;
         }
+
+        //this.maxIterations = Math.floor(50+1/this.zoom);
 
         this.myShader.setUniform('u_resolution', [p5js.width, p5js.height]);
         this.myShader.setUniform('u_time', p5js.millis() / 1000.0);
